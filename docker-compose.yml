@@ -1,7 +1,7 @@
 services:
   postgres:
     image: postgres:17
-    container_name: bi-postgres
+    container_name: costa-analitica-postgres
     restart: unless-stopped
 
     environment:

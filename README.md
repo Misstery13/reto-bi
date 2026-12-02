@@ -293,7 +293,8 @@ reto-bi/
 │   ├── validaciones.md        evidencia de las comprobaciones
 │   ├── validaciones_salida.txt
 │   ├── hallazgos.md
-│   └── guion_video.md
+│   ├── guion_video.md
+│   └── Entrega_RetoBI_Melena.pdf  informe de entrega
 ├── screenshots/
 ├── docker-compose.yml
 ├── .env.example
@@ -312,12 +313,13 @@ reto-bi/
 | [`docs/validaciones.md`](docs/validaciones.md) | Las diez comprobaciones con resultado esperado, observado y veredicto |
 | [`docs/hallazgos.md`](docs/hallazgos.md) | Tres hallazgos, acción recomendada y limitaciones |
 | [`docs/guion_video.md`](docs/guion_video.md) | Guion de la demostración |
+| [`docs/Entrega_RetoBI_Melena.pdf`](docs/Entrega_RetoBI_Melena.pdf) | Informe de entrega en PDF |
 
 ---
 
 ## Video de demostración
 
-🎥 **[Pendiente: pegar aquí el enlace al video]**
+🎥 **[Ver el video de demostración](https://drive.google.com/file/d/1MEdBMP3jjtoq37phGhgspHiCHm5Y3dhI/view?usp=sharing)**
 
 ---
 
