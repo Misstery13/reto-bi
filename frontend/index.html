@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Costa Analítica · Priorización de cantones para turismo de playa</title>
+<link rel="stylesheet" href="/estaticos/estilos.css">
+</head>
+<body>
+
+<!-- ============================================================ CABECERA -->
+<header class="cabecera">
+  <div class="contenedor cabecera-fila">
+    <div class="marca">
+      <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+        <circle cx="17" cy="17" r="16" stroke="#7fd4de" stroke-width="1.5" opacity=".5"/>
+        <path d="M5 21c3 0 3-2.4 6-2.4s3 2.4 6 2.4 3-2.4 6-2.4 3 2.4 6 2.4" stroke="#7fd4de" stroke-width="2" stroke-linecap="round"/>
+        <path d="M5 26c3 0 3-2.4 6-2.4s3 2.4 6 2.4 3-2.4 6-2.4 3 2.4 6 2.4" stroke="#7fd4de" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+        <circle cx="22" cy="11" r="4.2" fill="#e8b84b"/>
+      </svg>
+      <div>
+        <h1>Costa Analítica</h1>
+        <div class="lema">¿Qué cantones priorizar para la campaña de turismo de playa?</div>
+      </div>
+    </div>
+    <div class="estado-caja">
+      <div id="estado-conexion"><span class="punto"></span>Conectando con PostgreSQL…</div>
+      <div id="estado-actualizacion"></div>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================= FILTROS -->
+<section class="filtros" aria-label="Filtros del análisis">
+  <div class="contenedor">
+    <div class="filtros-fila">
+      <div class="campo">
+        <label for="sel-escenario">Escenario (slice)</label>
+        <select id="sel-escenario"></select>
+      </div>
+
+      <div class="campo">
+        <label>Provincia (dice)</label>
+        <div class="chips" id="chips-provincia" role="group"></div>
+      </div>
+
+      <div class="campo">
+        <label for="pob-min">Población desde</label>
+        <input type="number" id="pob-min" min="0" step="1000" inputmode="numeric">
+      </div>
+      <div class="campo">
+        <label for="pob-max">Población hasta</label>
+        <input type="number" id="pob-max" min="0" step="1000" inputmode="numeric">
+      </div>
+
+      <div class="campo">
+        <label>&nbsp;</label>
+        <button class="boton" id="btn-restablecer" type="button">Restablecer todo</button>
+      </div>
+    </div>
+
+    <div class="resumen-filtros" id="resumen-filtros"></div>
+  </div>
+</section>
+
+<main class="contenedor">
+  <div id="zona-error"></div>
+
+  <!-- ============================================================== KPI -->
+  <section class="rejilla-kpi" id="rejilla-kpi" aria-label="Indicadores clave"></section>
+
+  <!-- ========================================================= GRÁFICOS -->
+  <div class="rejilla dos">
+    <section class="panel">
+      <div class="panel-cabecera"><h2>Ranking de cantones por índice de playa</h2></div>
+      <p class="pregunta">¿Qué cantones ofrecen las mejores condiciones y cuáles cumplen la regla? · Barras ordenadas</p>
+      <div class="grafico alto" id="g-ranking"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-cabecera"><h2>Condiciones de playa frente a tamaño del cantón</h2></div>
+      <p class="pregunta">¿Dónde coinciden buen clima y capacidad para recibir visitantes? · Dispersión con los umbrales de la regla</p>
+      <div class="grafico alto" id="g-dispersion"></div>
+    </section>
+  </div>
+
+  <div class="rejilla dos">
+    <section class="panel">
+      <div class="panel-cabecera"><h2>Composición de la decisión por provincia</h2></div>
+      <p class="pregunta">¿Dónde se concentran los cantones prioritarios? · Barras apiladas · Clic en una barra para filtrar (drill-down)</p>
+      <div class="grafico" id="g-provincias"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-cabecera">
+        <h2>Comparación de escenarios</h2>
+        <select id="sel-variante" aria-label="Variante a comparar">
+          <option value="prueba_1">prueba_1 · cambio que altera</option>
+          <option value="prueba_2">prueba_2 · cambio que conserva</option>
+        </select>
+      </div>
+      <p class="pregunta">¿Qué cantones entran, salen o cambian de posición frente al escenario base?</p>
+      <div class="grafico" id="g-comparacion"></div>
+      <div id="resumen-comparacion" style="font-size:12.5px;color:var(--texto-medio);margin-top:8px"></div>
+    </section>
+  </div>
+
+  <!-- ======================================================= SIMULADOR -->
+  <section class="panel simulador">
+    <div class="panel-cabecera"><h2>Simulador de la regla de decisión</h2></div>
+    <p class="pregunta">
+      ¿Qué pasaría si se exigiera más o menos para entrar en la campaña?
+      Los umbrales son parámetros de análisis: la tabla de PostgreSQL no se modifica.
+    </p>
+    <div class="sim-rejilla">
+      <div>
+        <div class="deslizador">
+          <div class="fila-etiqueta">
+            <span class="nombre">Índice de playa mínimo</span>
+            <span class="valor-actual cifra" id="eti-indice">70</span>
+          </div>
+          <input type="range" id="sl-indice" min="40" max="100" step="1" value="70">
+          <div class="limites"><span>40</span><span>original: 70</span><span>100</span></div>
+        </div>
+        <div class="deslizador">
+          <div class="fila-etiqueta">
+            <span class="nombre">Población mínima del cantón</span>
+            <span class="valor-actual cifra" id="eti-poblacion">30 000</span>
+          </div>
+          <input type="range" id="sl-poblacion" min="0" max="150000" step="1000" value="30000">
+          <div class="limites"><span>0</span><span>original: 30 000</span><span>150 000</span></div>
+        </div>
+        <button class="boton" id="btn-umbrales" type="button">Restablecer umbrales originales</button>
+      </div>
+
+      <div class="sim-resultado">
+        <div class="sim-par">
+          <div>
+            <div class="et">Selección original</div>
+            <div class="nu cifra" id="sim-original">—</div>
+          </div>
+          <div>
+            <div class="et">Selección simulada</div>
+            <div class="nu cifra" id="sim-simulada">—</div>
+          </div>
+        </div>
+        <div class="lista-cambios" id="sim-cambios"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================== TABLA -->
+  <section class="panel" style="margin-top:14px">
+    <div class="barra-tabla">
+      <div>
+        <h2>Detalle de cantones evaluados</h2>
+        <p class="pregunta" style="margin-bottom:0">
+          Clic en una fila para ver la ficha del cantón · Clic en una cabecera para ordenar
+        </p>
+      </div>
+      <div class="grupo-botones" role="group" aria-label="Nivel de agregación">
+        <button class="boton" id="btn-canton"   aria-pressed="true"  type="button">Por cantón</button>
+        <button class="boton" id="btn-provincia" aria-pressed="false" type="button">Por provincia (roll-up)</button>
+      </div>
+    </div>
+    <div class="caja-tabla">
+      <table id="tabla">
+        <thead id="tabla-cabeza"></thead>
+        <tbody id="tabla-cuerpo"></tbody>
+      </table>
+    </div>
+    <div id="tabla-estado"></div>
+  </section>
+
+  <!-- =========================================================== FICHA -->
+  <section class="panel ficha" id="panel-ficha" style="display:none;margin-top:14px">
+    <div class="panel-cabecera">
+      <h2 id="ficha-titulo"></h2>
+      <button class="boton" id="btn-cerrar-ficha" type="button">Cerrar</button>
+    </div>
+    <p class="pregunta" id="ficha-subtitulo"></p>
+    <div class="ficha-rejilla" id="ficha-datos"></div>
+  </section>
+
+  <!-- ======================================================= HALLAZGOS -->
+  <section class="panel" style="margin-top:14px">
+    <div class="panel-cabecera"><h2>Hallazgos y acción recomendada</h2></div>
+    <p class="pregunta">Lectura de los datos mostrados arriba, con el escenario y los filtros indicados en cada caso.</p>
+    <div id="hallazgos"></div>
+  </section>
+
+  <div class="pie">
+    Costa Analítica · Inteligencia de Negocios, UPSE · Datos de Wikipedia (CC BY-SA) y Open-Meteo,
+    integrados mediante el proceso ETL de la actividad anterior.
+  </div>
+</main>
+
+<!-- Apache ECharts 5.5.1, copia local: la aplicación no depende de internet -->
+<script src="/estaticos/vendor/echarts.min.js"></script>
+<script src="/estaticos/app.js"></script>
+</body>
+</html>

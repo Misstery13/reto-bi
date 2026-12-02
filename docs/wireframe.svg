@@ -1,0 +1,144 @@
+<svg viewBox="0 0 1000 1180" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<style>
+  .caja{fill:#ffffff;stroke:#9fb3bd;stroke-width:1.4}
+  .zona{fill:#f1f5f7;stroke:#b9c8d0;stroke-width:1.2;stroke-dasharray:5 3}
+  .t{fill:#16242c;font-size:12.5px}
+  .tb{fill:#0b3a4f;font-size:13px;font-weight:bold}
+  .s{fill:#6b7c86;font-size:10.5px}
+  .n{fill:#0e9aa7;font-size:10px;font-weight:bold}
+  .ph{fill:#dde5e9}
+  .lin{stroke:#c3d0d6;stroke-width:1}
+</style>
+<rect width="1000" height="1180" fill="#ffffff"/>
+<text x="24" y="26" class="tb" font-size="15">Wireframe · Costa Analítica · Dashboard de priorización de cantones</text>
+<text x="24" y="43" class="s">Organización de una sola página con desplazamiento vertical. Cada bloque responde una pregunta; nada decorativo.</text>
+
+<!-- cabecera -->
+<rect x="24" y="56" width="952" height="52" class="caja" fill="#e8eff2"/>
+<text x="38" y="78" class="tb">◐ Costa Analítica</text>
+<text x="38" y="95" class="s">¿Qué cantones priorizar para la campaña de turismo de playa?</text>
+<text x="770" y="78" class="s">● conectado · PostgreSQL</text>
+<text x="770" y="95" class="s">última actualización de los datos</text>
+
+<!-- filtros -->
+<rect x="24" y="116" width="952" height="76" class="zona"/>
+<text x="36" y="134" class="n">BARRA DE FILTROS (fija al desplazar)</text>
+<rect x="36" y="142" width="150" height="30" class="caja"/><text x="46" y="161" class="t">Escenario ▾</text>
+<text x="36" y="186" class="s">slice</text>
+<rect x="198" y="142" width="88" height="30" rx="15" class="caja"/><text x="214" y="161" class="t">Manabí</text>
+<rect x="292" y="142" width="88" height="30" rx="15" class="caja"/><text x="302" y="161" class="t">Esmeraldas</text>
+<rect x="386" y="142" width="96" height="30" rx="15" class="caja"/><text x="398" y="161" class="t">Sta. Elena</text>
+<text x="198" y="186" class="s">dice · provincia (multiselección)</text>
+<rect x="500" y="142" width="104" height="30" class="caja"/><text x="510" y="161" class="t">pobl. desde</text>
+<rect x="612" y="142" width="104" height="30" class="caja"/><text x="622" y="161" class="t">pobl. hasta</text>
+<text x="500" y="186" class="s">dice · rango numérico</text>
+<rect x="836" y="142" width="128" height="30" class="caja"/><text x="852" y="161" class="t">Restablecer todo</text>
+
+<!-- KPI -->
+<text x="36" y="214" class="n">FILA DE INDICADORES — 6 TARJETAS</text>
+<g>
+  <rect x="24" y="222" width="150" height="74" class="caja"/>
+  <text x="34" y="240" class="s">EVALUADOS</text><text x="34" y="266" class="tb" font-size="20">30</text>
+  <rect x="182" y="222" width="150" height="74" class="caja"/>
+  <text x="192" y="240" class="s">PRIORITARIOS</text><text x="192" y="266" class="tb" font-size="20">17</text>
+  <rect x="340" y="222" width="150" height="74" class="caja"/>
+  <text x="350" y="240" class="s">CUMPLIMIENTO</text><text x="350" y="266" class="tb" font-size="20">56,7 %</text>
+  <rect x="498" y="222" width="150" height="74" class="caja"/>
+  <text x="508" y="240" class="s">ÍNDICE MEDIO</text><text x="508" y="266" class="tb" font-size="20">79,7</text>
+  <rect x="656" y="222" width="150" height="74" class="caja"/>
+  <text x="666" y="240" class="s">POBL. CUBIERTA</text><text x="666" y="266" class="tb" font-size="20">1,71 M</text>
+  <rect x="814" y="222" width="162" height="74" class="caja"/>
+  <text x="824" y="240" class="s">VARIACIÓN VS. BASE</text><text x="824" y="266" class="tb" font-size="20">0</text>
+</g>
+
+<!-- graficos fila 1 -->
+<rect x="24" y="312" width="468" height="230" class="caja"/>
+<text x="38" y="332" class="tb">Ranking de cantones por índice</text>
+<text x="38" y="348" class="s">Comparar entidades · barras ordenadas</text>
+<g class="ph">
+  <rect x="120" y="360" width="330" height="13"/><rect x="120" y="380" width="300" height="13"/>
+  <rect x="120" y="400" width="285" height="13"/><rect x="120" y="420" width="260" height="13"/>
+  <rect x="120" y="440" width="240" height="13"/><rect x="120" y="460" width="215" height="13"/>
+  <rect x="120" y="480" width="190" height="13"/><rect x="120" y="500" width="160" height="13"/>
+</g>
+<line x1="330" y1="356" x2="330" y2="518" stroke="#e8b84b" stroke-dasharray="4 3"/>
+<text x="334" y="532" class="s">línea de umbral del índice</text>
+<text x="38" y="372" class="s">cantón</text>
+
+<rect x="508" y="312" width="468" height="230" class="caja"/>
+<text x="522" y="332" class="tb">Índice frente a población</text>
+<text x="522" y="348" class="s">Relacionar dos variables · dispersión con los dos umbrales</text>
+<line x1="560" y1="440" x2="950" y2="440" stroke="#e8b84b" stroke-dasharray="4 3"/>
+<line x1="700" y1="360" x2="700" y2="520" stroke="#e8b84b" stroke-dasharray="4 3"/>
+<g fill="#9fb3bd">
+  <circle cx="620" cy="400" r="5"/><circle cx="660" cy="385" r="5"/><circle cx="745" cy="392" r="5"/>
+  <circle cx="800" cy="375" r="5"/><circle cx="870" cy="398" r="5"/><circle cx="760" cy="420" r="5"/>
+  <circle cx="610" cy="470" r="5"/><circle cx="650" cy="490" r="5"/><circle cx="830" cy="465" r="5"/>
+</g>
+<text x="706" y="372" class="s">cumple ambas → PRIORITARIO</text>
+<text x="522" y="532" class="s">cuadrantes = la regla de decisión hecha gráfico</text>
+
+<!-- graficos fila 2 -->
+<rect x="24" y="556" width="468" height="214" class="caja"/>
+<text x="38" y="576" class="tb">Composición por provincia</text>
+<text x="38" y="592" class="s">Analizar composición · barras apiladas · clic = drill-down</text>
+<g class="ph">
+  <rect x="90" y="630" width="76" height="110"/><rect x="220" y="700" width="76" height="40"/>
+  <rect x="350" y="676" width="76" height="64"/>
+</g>
+<line x1="70" y1="740" x2="470" y2="740" class="lin"/>
+<text x="100" y="756" class="s">Manabí</text><text x="226" y="756" class="s">Sta. Elena</text><text x="356" y="756" class="s">Esmeraldas</text>
+
+<rect x="508" y="556" width="468" height="214" class="caja"/>
+<text x="522" y="576" class="tb">Comparación de escenarios</text>
+<text x="522" y="592" class="s">base vs. variante · gráfico de pendiente de puestos</text>
+<g stroke="#9fb3bd" stroke-width="1.5" fill="none">
+  <path d="M600 630 L880 616"/><path d="M600 648 L880 632"/><path d="M600 666 L880 650"/>
+</g>
+<path d="M600 616 L880 724" stroke="#b4452f" stroke-width="2.4" fill="none"/>
+<text x="884" y="728" class="s" fill="#b4452f">sale del ranking</text>
+<text x="560" y="748" class="s">base</text><text x="856" y="748" class="s">prueba_1</text>
+
+<!-- simulador -->
+<rect x="24" y="784" width="952" height="150" class="caja"/>
+<text x="38" y="804" class="n">SIMULADOR — no escribe en la base, son parámetros de consulta</text>
+<text x="38" y="826" class="tb">¿Qué pasaría si cambiara la regla?</text>
+<text x="38" y="854" class="t">Índice mínimo</text>
+<line x1="150" y1="850" x2="440" y2="850" stroke="#9fb3bd" stroke-width="3"/>
+<circle cx="330" cy="850" r="8" fill="#0e9aa7"/>
+<text x="38" y="890" class="t">Población mínima</text>
+<line x1="150" y1="886" x2="440" y2="886" stroke="#9fb3bd" stroke-width="3"/>
+<circle cx="236" cy="886" r="8" fill="#0e9aa7"/>
+<rect x="38" y="902" width="180" height="24" class="caja"/><text x="48" y="918" class="s">Restablecer umbrales</text>
+<rect x="500" y="812" width="462" height="112" class="zona"/>
+<text x="516" y="834" class="s">SELECCIÓN ORIGINAL</text><text x="516" y="860" class="tb" font-size="19">17</text>
+<text x="700" y="834" class="s">SELECCIÓN SIMULADA</text><text x="700" y="860" class="tb" font-size="19">6</text>
+<text x="516" y="886" class="s">▲ entra / ▼ sale · lista de cantones afectados</text>
+<text x="516" y="906" class="s">▼ sale  Pichincha · PRIORITARIO → SEGUNDA LINEA</text>
+
+<!-- tabla -->
+<rect x="24" y="948" width="952" height="150" class="caja"/>
+<text x="38" y="968" class="tb">Tabla de detalle</text>
+<text x="38" y="984" class="s">Ordenable · clic en fila = ficha del cantón (drill-down)</text>
+<rect x="760" y="958" width="100" height="26" class="caja" fill="#dde5e9"/><text x="772" y="976" class="s">Por cantón</text>
+<rect x="864" y="958" width="100" height="26" class="caja"/><text x="872" y="976" class="s">Por provincia</text>
+<text x="868" y="998" class="s">roll-up</text>
+<line x1="38" y1="1000" x2="962" y2="1000" class="lin"/>
+<g class="s">
+  <text x="44" y="1016">#</text><text x="90" y="1016">CANTÓN</text><text x="250" y="1016">PROVINCIA</text>
+  <text x="420" y="1016">POBLACIÓN</text><text x="560" y="1016">DÍAS SECOS</text><text x="690" y="1016">ÍNDICE</text>
+  <text x="810" y="1016">CLASIFICACIÓN</text>
+</g>
+<g class="lin"><line x1="38" y1="1024" x2="962" y2="1024"/><line x1="38" y1="1048" x2="962" y2="1048"/>
+<line x1="38" y1="1072" x2="962" y2="1072"/></g>
+<g class="ph"><rect x="810" y="1030" width="86" height="14" rx="7"/><rect x="810" y="1054" width="86" height="14" rx="7"/>
+<rect x="810" y="1078" width="86" height="14" rx="7"/></g>
+
+<!-- ficha + hallazgos -->
+<rect x="24" y="1112" width="468" height="52" class="zona"/>
+<text x="38" y="1132" class="n">FICHA DEL CANTÓN (se abre al pulsar una fila)</text>
+<text x="38" y="1151" class="s">índice · clasificación · población · días secos · lluvia · comparación con su provincia</text>
+<rect x="508" y="1112" width="468" height="52" class="zona"/>
+<text x="522" y="1132" class="n">HALLAZGOS Y ACCIÓN RECOMENDADA</text>
+<text x="522" y="1151" class="s">redactados con las cifras del escenario y los filtros activos en ese momento</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo4NWU1Y2I0My1kZWI5LTQ3MjMtODkyNi1kZjIwODk2OWY3OTQAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaBtSy7QbMnp86PMlNFYWhRwAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDowNDcwNjRiMC1jNjlhLTQwNzItODA5Zi00ZWU0Y2FmOGIwZmFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoLIR9qtaG+7XkDOytdc2tcQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggke22e3+oMNJpHl+AtUSw+glS70++bDMW7vfCbz/XTLOkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaPVJCxlwmRLj9N4PKGVX1rQAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIASIbrtsbhpBpT3CUCYwNZepWA2pFfKJmzrFy52NHvumZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSUXZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjg1ZTVjYjQzLWRlYjktNDcyMy04OTI2LWRmMjA4OTY5Zjc5NC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjhkZmZmM2Y1LTFhM2YtNDlmMy1hOWZiLTQ0MWU0NTYyMGRjN3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCR7bZ7f6gw0mkeX4C1RLD6CVLvT75sMxbu98JvP9dMs6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggxyhLUD93Sg2KAXZz6KDhOdvhzm1wZyzELOYAJcrOO2iiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggHiZOCT3sbk3Lw1WMS222+SsUVhPcMzezbJNM9rSg8TJ0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQJBx5YptaAf8ZM9Z6PgmNWb84OAE5UZ/CCJ8SizflE+YTYt9uGB6EZee9lfVJEmaNHt5LrfzKZIe/vwLVj1gau0=</c2pa:manifest></metadata></svg>

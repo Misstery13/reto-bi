@@ -1,0 +1,113 @@
+-- =====================================================================
+-- RETO BI - DATOS DE LOS TRES ESCENARIOS
+-- Generado desde la salida del proceso ETL de la actividad anterior.
+-- Ejecutar DESPUES de 01_esquema.sql.
+--   docker compose exec -T postgres psql -U bi_user -d bi_database -f /sql/02_datos.sql
+-- =====================================================================
+SET search_path TO reto_etl;
+
+TRUNCATE TABLE reto_etl.decision_cantones;
+
+INSERT INTO reto_etl.decision_cantones
+ (escenario, provincia, canton, cabecera, poblacion, superficie_km2,
+  dias_observados, dias_secos, pct_dias_secos, precip_total_mm,
+  temp_media_c, confort_termico, indice_playa, clasificacion, prioridad)
+VALUES
+ ('base', 'Manabí', 'Manta', 'Manta', 271145, 309.0, 92, 90, 97.8, 20.2, 24.9, 89.0, 94.3, 'PRIORITARIO', 1),
+ ('base', 'Manabí', 'Montecristi', 'Montecristi', 99937, 734.0, 92, 89, 96.7, 27.5, 24.7, 87.0, 92.8, 'PRIORITARIO', 2),
+ ('base', 'Manabí', 'Santa Ana', 'Santa Ana de Vuelta Larga', 51462, 1022.0, 92, 83, 90.2, 40.9, 25.5, 95.0, 92.1, 'PRIORITARIO', 3),
+ ('base', 'Manabí', 'Pichincha', 'Pichincha', 30380, 1067.0, 92, 82, 89.1, 39.6, 25.0, 90.0, 89.5, 'PRIORITARIO', 4),
+ ('base', 'Manabí', 'Paján', 'Paján', 41879, 1079.0, 92, 80, 87.0, 31.8, 24.9, 89.0, 87.8, 'PRIORITARIO', 5),
+ ('base', 'Manabí', 'Tosagua', 'Tosagua', 42853, 377.0, 92, 79, 85.9, 37.4, 24.9, 89.0, 87.1, 'PRIORITARIO', 6),
+ ('base', 'Santa Elena', 'Santa Elena', 'Santa Elena', 186687, 3567.17, 92, 90, 97.8, 10.2, 23.0, 70.0, 86.7, 'PRIORITARIO', 7),
+ ('base', 'Santa Elena', 'Salinas', 'Salinas', 86801, 97.0, 92, 90, 97.8, 10.2, 23.0, 70.0, 86.7, 'PRIORITARIO', 8),
+ ('base', 'Manabí', 'Portoviejo', 'Portoviejo', 322925, 968.0, 92, 80, 87.0, 39.3, 24.6, 86.0, 86.6, 'PRIORITARIO', 9),
+ ('base', 'Manabí', 'Rocafuerte', 'Rocafuerte', 42688, 280.0, 92, 77, 83.7, 51.5, 24.6, 86.0, 84.6, 'PRIORITARIO', 10),
+ ('base', 'Manabí', 'Chone', 'Chone', 128166, 3017.0, 92, 73, 79.3, 76.0, 25.1, 91.0, 84.0, 'PRIORITARIO', 11),
+ ('base', 'Manabí', 'Bolívar', 'Calceta', 41827, 537.0, 92, 73, 79.3, 64.3, 24.8, 88.0, 82.8, 'PRIORITARIO', 12),
+ ('base', 'Manabí', 'Jipijapa', 'Jipijapa', 78117, 1420.0, 92, 83, 90.2, 29.0, 22.7, 67.0, 80.9, 'PRIORITARIO', 13),
+ ('base', 'Manabí', 'Sucre', 'Bahía de Caráquez', 62841, 764.0, 92, 65, 70.7, 66.4, 25.3, 93.0, 79.6, 'PRIORITARIO', 14),
+ ('base', 'Manabí', '24 de Mayo', 'Sucre', 31473, 524.0, 92, 65, 70.7, 66.4, 25.3, 93.0, 79.6, 'PRIORITARIO', 15),
+ ('base', 'Manabí', 'Pedernales', 'Pedernales', 70408, 1932.0, 92, 67, 72.8, 74.6, 24.6, 86.0, 78.1, 'PRIORITARIO', 16),
+ ('base', 'Manabí', 'El Carmen', 'El Carmen', 120936, 1732.0, 92, 56, 60.9, 109.5, 24.5, 85.0, 70.5, 'PRIORITARIO', 17),
+ ('base', 'Manabí', 'Jaramijó', 'Jaramijó', 29759, 97.0, 92, 90, 97.8, 30.7, 25.4, 94.0, 96.3, 'SEGUNDA LINEA', NULL),
+ ('base', 'Manabí', 'Junín', 'Junín', 22324, 246.0, 92, 80, 87.0, 40.1, 25.1, 91.0, 88.6, 'SEGUNDA LINEA', NULL),
+ ('base', 'Manabí', 'Olmedo', 'Olmedo', 10090, 253.0, 92, 79, 85.9, 36.7, 25.0, 90.0, 87.5, 'SEGUNDA LINEA', NULL),
+ ('base', 'Manabí', 'San Vicente', 'San Vicente', 24997, 718.0, 92, 84, 91.3, 29.1, 24.1, 81.0, 87.2, 'SEGUNDA LINEA', NULL),
+ ('base', 'Manabí', 'Jama', 'Jama', 16588, 575.0, 92, 77, 83.7, 61.6, 25.0, 90.0, 86.2, 'SEGUNDA LINEA', NULL),
+ ('base', 'Manabí', 'Puerto López', 'Puerto López', 25630, 420.0, 92, 86, 93.5, 25.4, 22.9, 69.0, 83.7, 'SEGUNDA LINEA', NULL),
+ ('base', 'Manabí', 'Flavio Alfaro', 'Flavio Alfaro', 26415, 1343.0, 92, 63, 68.5, 102.6, 24.3, 83.0, 74.3, 'SEGUNDA LINEA', NULL),
+ ('base', 'Esmeraldas', 'Atacames', 'Atacames', 51204, 511.0, 92, 45, 48.9, 205.0, 25.7, 97.0, 68.1, 'SEGUNDA LINEA', NULL),
+ ('base', 'Esmeraldas', 'Rioverde', 'Rioverde', 32886, 1506.0, 92, 42, 45.7, 293.3, 25.7, 97.0, 66.2, 'SEGUNDA LINEA', NULL),
+ ('base', 'Esmeraldas', 'Esmeraldas', 'Esmeraldas', 211848, 1351.0, 92, 35, 38.0, 298.7, 25.5, 95.0, 60.8, 'SEGUNDA LINEA', NULL),
+ ('base', 'Esmeraldas', 'Muisne', 'Muisne', 36426, 1265.0, 92, 31, 33.7, 191.5, 24.6, 86.0, 54.6, 'SEGUNDA LINEA', NULL),
+ ('base', 'Esmeraldas', 'Quinindé', 'Rosa Zárate', 126841, 3855.0, 92, 24, 26.1, 309.1, 25.7, 97.0, 54.5, 'SEGUNDA LINEA', NULL),
+ ('base', 'Esmeraldas', 'Eloy Alfaro', 'Valdez', 46305, 4302.0, 92, 2, 2.2, 946.6, 25.6, 96.0, 39.7, 'SEGUNDA LINEA', NULL),
+ ('prueba_1', 'Manabí', 'Montecristi', 'Montecristi', 99937, 734.0, 92, 89, 96.7, 27.5, 24.7, 87.0, 92.8, 'PRIORITARIO', 1),
+ ('prueba_1', 'Manabí', 'Santa Ana', 'Santa Ana de Vuelta Larga', 51462, 1022.0, 92, 83, 90.2, 40.9, 25.5, 95.0, 92.1, 'PRIORITARIO', 2),
+ ('prueba_1', 'Manabí', 'Pichincha', 'Pichincha', 30380, 1067.0, 92, 82, 89.1, 39.6, 25.0, 90.0, 89.5, 'PRIORITARIO', 3),
+ ('prueba_1', 'Manabí', 'Paján', 'Paján', 41879, 1079.0, 92, 80, 87.0, 31.8, 24.9, 89.0, 87.8, 'PRIORITARIO', 4),
+ ('prueba_1', 'Manabí', 'Tosagua', 'Tosagua', 42853, 377.0, 92, 79, 85.9, 37.4, 24.9, 89.0, 87.1, 'PRIORITARIO', 5),
+ ('prueba_1', 'Santa Elena', 'Santa Elena', 'Santa Elena', 186687, 3567.17, 92, 90, 97.8, 10.2, 23.0, 70.0, 86.7, 'PRIORITARIO', 6),
+ ('prueba_1', 'Santa Elena', 'Salinas', 'Salinas', 86801, 97.0, 92, 90, 97.8, 10.2, 23.0, 70.0, 86.7, 'PRIORITARIO', 7),
+ ('prueba_1', 'Manabí', 'Portoviejo', 'Portoviejo', 322925, 968.0, 92, 80, 87.0, 39.3, 24.6, 86.0, 86.6, 'PRIORITARIO', 8),
+ ('prueba_1', 'Manabí', 'Rocafuerte', 'Rocafuerte', 42688, 280.0, 92, 77, 83.7, 51.5, 24.6, 86.0, 84.6, 'PRIORITARIO', 9),
+ ('prueba_1', 'Manabí', 'Chone', 'Chone', 128166, 3017.0, 92, 73, 79.3, 76.0, 25.1, 91.0, 84.0, 'PRIORITARIO', 10),
+ ('prueba_1', 'Manabí', 'Bolívar', 'Calceta', 41827, 537.0, 92, 73, 79.3, 64.3, 24.8, 88.0, 82.8, 'PRIORITARIO', 11),
+ ('prueba_1', 'Manabí', 'Jipijapa', 'Jipijapa', 78117, 1420.0, 92, 83, 90.2, 29.0, 22.7, 67.0, 80.9, 'PRIORITARIO', 12),
+ ('prueba_1', 'Manabí', 'Sucre', 'Bahía de Caráquez', 62841, 764.0, 92, 65, 70.7, 66.4, 25.3, 93.0, 79.6, 'PRIORITARIO', 13),
+ ('prueba_1', 'Manabí', '24 de Mayo', 'Sucre', 31473, 524.0, 92, 65, 70.7, 66.4, 25.3, 93.0, 79.6, 'PRIORITARIO', 14),
+ ('prueba_1', 'Manabí', 'Pedernales', 'Pedernales', 70408, 1932.0, 92, 67, 72.8, 74.6, 24.6, 86.0, 78.1, 'PRIORITARIO', 15),
+ ('prueba_1', 'Manabí', 'El Carmen', 'El Carmen', 120936, 1732.0, 92, 56, 60.9, 109.5, 24.5, 85.0, 70.5, 'PRIORITARIO', 16),
+ ('prueba_1', 'Manabí', 'Jaramijó', 'Jaramijó', 29759, 97.0, 92, 90, 97.8, 30.7, 25.4, 94.0, 96.3, 'SEGUNDA LINEA', NULL),
+ ('prueba_1', 'Manabí', 'Manta', 'Manta', 9000, 309.0, 92, 90, 97.8, 20.2, 24.9, 89.0, 94.3, 'SEGUNDA LINEA', NULL),
+ ('prueba_1', 'Manabí', 'Junín', 'Junín', 22324, 246.0, 92, 80, 87.0, 40.1, 25.1, 91.0, 88.6, 'SEGUNDA LINEA', NULL),
+ ('prueba_1', 'Manabí', 'Olmedo', 'Olmedo', 10090, 253.0, 92, 79, 85.9, 36.7, 25.0, 90.0, 87.5, 'SEGUNDA LINEA', NULL),
+ ('prueba_1', 'Manabí', 'San Vicente', 'San Vicente', 24997, 718.0, 92, 84, 91.3, 29.1, 24.1, 81.0, 87.2, 'SEGUNDA LINEA', NULL),
+ ('prueba_1', 'Manabí', 'Jama', 'Jama', 16588, 575.0, 92, 77, 83.7, 61.6, 25.0, 90.0, 86.2, 'SEGUNDA LINEA', NULL),
+ ('prueba_1', 'Manabí', 'Puerto López', 'Puerto López', 25630, 420.0, 92, 86, 93.5, 25.4, 22.9, 69.0, 83.7, 'SEGUNDA LINEA', NULL),
+ ('prueba_1', 'Manabí', 'Flavio Alfaro', 'Flavio Alfaro', 26415, 1343.0, 92, 63, 68.5, 102.6, 24.3, 83.0, 74.3, 'SEGUNDA LINEA', NULL),
+ ('prueba_1', 'Esmeraldas', 'Atacames', 'Atacames', 51204, 511.0, 92, 45, 48.9, 205.0, 25.7, 97.0, 68.1, 'SEGUNDA LINEA', NULL),
+ ('prueba_1', 'Esmeraldas', 'Rioverde', 'Rioverde', 32886, 1506.0, 92, 42, 45.7, 293.3, 25.7, 97.0, 66.2, 'SEGUNDA LINEA', NULL),
+ ('prueba_1', 'Esmeraldas', 'Esmeraldas', 'Esmeraldas', 211848, 1351.0, 92, 35, 38.0, 298.7, 25.5, 95.0, 60.8, 'SEGUNDA LINEA', NULL),
+ ('prueba_1', 'Esmeraldas', 'Muisne', 'Muisne', 36426, 1265.0, 92, 31, 33.7, 191.5, 24.6, 86.0, 54.6, 'SEGUNDA LINEA', NULL),
+ ('prueba_1', 'Esmeraldas', 'Quinindé', 'Rosa Zárate', 126841, 3855.0, 92, 24, 26.1, 309.1, 25.7, 97.0, 54.5, 'SEGUNDA LINEA', NULL),
+ ('prueba_1', 'Esmeraldas', 'Eloy Alfaro', 'Valdez', 46305, 4302.0, 92, 2, 2.2, 946.6, 25.6, 96.0, 39.7, 'SEGUNDA LINEA', NULL),
+ ('prueba_2', 'Manabí', 'Manta', 'Manta', 271145, 309.0, 92, 90, 97.8, 20.2, 24.9, 89.0, 94.3, 'PRIORITARIO', 1),
+ ('prueba_2', 'Manabí', 'Montecristi', 'Montecristi', 99937, 734.0, 92, 89, 96.7, 27.5, 24.7, 87.0, 92.8, 'PRIORITARIO', 2),
+ ('prueba_2', 'Manabí', 'Santa Ana', 'Santa Ana de Vuelta Larga', 51462, 1022.0, 92, 83, 90.2, 40.9, 25.5, 95.0, 92.1, 'PRIORITARIO', 3),
+ ('prueba_2', 'Manabí', 'Pichincha', 'Pichincha', 30380, 1067.0, 92, 82, 89.1, 39.6, 25.0, 90.0, 89.5, 'PRIORITARIO', 4),
+ ('prueba_2', 'Manabí', 'Paján', 'Paján', 41879, 1079.0, 92, 80, 87.0, 31.8, 24.9, 89.0, 87.8, 'PRIORITARIO', 5),
+ ('prueba_2', 'Manabí', 'Tosagua', 'Tosagua', 42853, 377.0, 92, 79, 85.9, 37.4, 24.9, 89.0, 87.1, 'PRIORITARIO', 6),
+ ('prueba_2', 'Santa Elena', 'Santa Elena', 'Santa Elena', 186687, 3567.17, 92, 90, 97.8, 10.2, 23.0, 70.0, 86.7, 'PRIORITARIO', 7),
+ ('prueba_2', 'Santa Elena', 'Salinas', 'Salinas', 86801, 97.0, 92, 90, 97.8, 10.2, 23.0, 70.0, 86.7, 'PRIORITARIO', 8),
+ ('prueba_2', 'Manabí', 'Portoviejo', 'Portoviejo', 322925, 968.0, 92, 80, 87.0, 39.3, 24.6, 86.0, 86.6, 'PRIORITARIO', 9),
+ ('prueba_2', 'Manabí', 'Rocafuerte', 'Rocafuerte', 42688, 280.0, 92, 77, 83.7, 51.5, 24.6, 86.0, 84.6, 'PRIORITARIO', 10),
+ ('prueba_2', 'Manabí', 'Chone', 'Chone', 128166, 3017.0, 92, 73, 79.3, 76.0, 25.1, 91.0, 84.0, 'PRIORITARIO', 11),
+ ('prueba_2', 'Manabí', 'Bolívar', 'Calceta', 41827, 537.0, 92, 73, 79.3, 64.3, 24.8, 88.0, 82.8, 'PRIORITARIO', 12),
+ ('prueba_2', 'Manabí', 'Jipijapa', 'Jipijapa', 78117, 1420.0, 92, 83, 90.2, 29.0, 22.7, 67.0, 80.9, 'PRIORITARIO', 13),
+ ('prueba_2', 'Manabí', 'Sucre', 'Bahía de Caráquez', 62841, 764.0, 92, 65, 70.7, 66.4, 25.3, 93.0, 79.6, 'PRIORITARIO', 14),
+ ('prueba_2', 'Manabí', '24 de Mayo', 'Sucre', 31473, 524.0, 92, 65, 70.7, 66.4, 25.3, 93.0, 79.6, 'PRIORITARIO', 15),
+ ('prueba_2', 'Manabí', 'Pedernales', 'Pedernales', 70408, 1932.0, 92, 67, 72.8, 74.6, 24.6, 86.0, 78.1, 'PRIORITARIO', 16),
+ ('prueba_2', 'Manabí', 'El Carmen', 'El Carmen', 120936, 1732.0, 92, 56, 60.9, 109.5, 24.5, 85.0, 70.5, 'PRIORITARIO', 17),
+ ('prueba_2', 'Manabí', 'Jaramijó', 'Jaramijó', 29759, 97.0, 92, 90, 97.8, 30.7, 25.4, 94.0, 96.3, 'SEGUNDA LINEA', NULL),
+ ('prueba_2', 'Manabí', 'Junín', 'Junín', 22324, 246.0, 92, 80, 87.0, 40.1, 25.1, 91.0, 88.6, 'SEGUNDA LINEA', NULL),
+ ('prueba_2', 'Manabí', 'Olmedo', 'Olmedo', 10090, 253.0, 92, 79, 85.9, 36.7, 25.0, 90.0, 87.5, 'SEGUNDA LINEA', NULL),
+ ('prueba_2', 'Manabí', 'San Vicente', 'San Vicente', 24997, 718.0, 92, 84, 91.3, 29.1, 24.1, 81.0, 87.2, 'SEGUNDA LINEA', NULL),
+ ('prueba_2', 'Manabí', 'Jama', 'Jama', 16588, 575.0, 92, 77, 83.7, 61.6, 25.0, 90.0, 86.2, 'SEGUNDA LINEA', NULL),
+ ('prueba_2', 'Manabí', 'Puerto López', 'Puerto López', 25630, 420.0, 92, 86, 93.5, 25.4, 22.9, 69.0, 83.7, 'SEGUNDA LINEA', NULL),
+ ('prueba_2', 'Manabí', 'Flavio Alfaro', 'Flavio Alfaro', 26415, 1343.0, 92, 63, 68.5, 102.6, 24.3, 83.0, 74.3, 'SEGUNDA LINEA', NULL),
+ ('prueba_2', 'Esmeraldas', 'Atacames', 'Atacames', 51204, 511.0, 92, 45, 48.9, 205.0, 25.7, 97.0, 68.1, 'SEGUNDA LINEA', NULL),
+ ('prueba_2', 'Esmeraldas', 'Rioverde', 'Rioverde', 32886, 1506.0, 92, 42, 45.7, 293.3, 25.7, 97.0, 66.2, 'SEGUNDA LINEA', NULL),
+ ('prueba_2', 'Esmeraldas', 'Esmeraldas', 'Esmeraldas', 211848, 1351.0, 92, 35, 38.0, 298.7, 25.5, 95.0, 60.8, 'SEGUNDA LINEA', NULL),
+ ('prueba_2', 'Esmeraldas', 'Muisne', 'Muisne', 36426, 1265.0, 92, 31, 33.7, 191.5, 24.6, 86.0, 54.6, 'SEGUNDA LINEA', NULL),
+ ('prueba_2', 'Esmeraldas', 'Quinindé', 'Rosa Zárate', 126841, 3855.0, 92, 24, 26.1, 309.1, 25.7, 97.0, 54.5, 'SEGUNDA LINEA', NULL),
+ ('prueba_2', 'Esmeraldas', 'Eloy Alfaro', 'Valdez', 46305, 4302.0, 92, 2, 2.2, 946.6, 25.6, 96.0, 39.7, 'SEGUNDA LINEA', NULL);
+
+ANALYZE reto_etl.decision_cantones;
+
+-- Comprobacion inmediata de la carga
+SELECT escenario, COUNT(*) AS cantones,
+       COUNT(*) FILTER (WHERE clasificacion = 'PRIORITARIO') AS prioritarios
+FROM reto_etl.decision_cantones
+GROUP BY escenario ORDER BY escenario;

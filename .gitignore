@@ -1,0 +1,29 @@
+# Credenciales: nunca al repositorio
+.env
+*.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Dependencias descargadas
+node_modules/
+
+# Volcados y temporales de base de datos
+*.dump
+*.backup
+*.sql.gz
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
